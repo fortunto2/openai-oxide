@@ -748,6 +748,12 @@ pub struct ChatCompletionMessage {
     pub tool_calls: Option<Vec<ToolCall>>,
     #[serde(default)]
     pub annotations: Option<Vec<Annotation>>,
+    /// Reasoning text as sent by OpenRouter (`message.reasoning`). Not part of the OpenAI schema.
+    #[serde(default)]
+    pub reasoning: Option<String>,
+    /// Reasoning text as sent by DeepSeek-compatible APIs and llama-server (`message.reasoning_content`).
+    #[serde(default)]
+    pub reasoning_content: Option<String>,
 }
 
 /// Log probability information.
@@ -847,6 +853,13 @@ pub struct ChoiceDelta {
     pub refusal: Option<String>,
     #[serde(default)]
     pub tool_calls: Option<Vec<DeltaToolCall>>,
+    /// Reasoning text as sent by OpenRouter (`delta.reasoning`). Not part of the OpenAI schema.
+    #[serde(default)]
+    pub reasoning: Option<String>,
+    /// Reasoning text as sent by DeepSeek-compatible APIs and llama-server
+    /// (`delta.reasoning_content`). Kept separate from `reasoning`: distinct wire fields.
+    #[serde(default)]
+    pub reasoning_content: Option<String>,
 }
 
 /// A tool call delta in a streaming chunk.
@@ -870,4 +883,36 @@ pub struct DeltaFunctionCall {
     pub arguments: Option<String>,
     #[serde(default)]
     pub name: Option<String>,
+}
+
+#[cfg(test)]
+mod reasoning_tests {
+    use super::*;
+
+    #[test]
+    fn chunk_delta_openrouter_reasoning() {
+        let d: ChoiceDelta =
+            serde_json::from_str(r#"{"role":"assistant","content":"","reasoning":"thinking"}"#)
+                .unwrap();
+        assert_eq!(d.reasoning.as_deref(), Some("thinking"));
+        assert_eq!(d.reasoning_content, None);
+    }
+
+    #[test]
+    fn chunk_delta_deepseek_reasoning_content() {
+        let d: ChoiceDelta =
+            serde_json::from_str(r#"{"reasoning_content":"hmm","content":null}"#).unwrap();
+        assert_eq!(d.reasoning_content.as_deref(), Some("hmm"));
+        assert_eq!(d.reasoning, None);
+    }
+
+    #[test]
+    fn message_keeps_both_reasoning_fields() {
+        let m: ChatCompletionMessage = serde_json::from_str(
+            r#"{"role":"assistant","content":"hi","reasoning":"a","reasoning_content":"b"}"#,
+        )
+        .unwrap();
+        assert_eq!(m.reasoning.as_deref(), Some("a"));
+        assert_eq!(m.reasoning_content.as_deref(), Some("b"));
+    }
 }

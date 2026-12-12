@@ -7,6 +7,7 @@ use reqwest::{Request, Response};
 use std::fmt::Debug;
 
 /// Middleware trait for intercepting requests and responses.
+#[allow(clippy::double_must_use)]
 #[async_trait::async_trait]
 pub trait Middleware: Send + Sync + Debug {
     /// Called before the request is dispatched.
