@@ -2,7 +2,7 @@
   <img src="docs/logo.png" alt="openai-oxide" width="480">
   <br>
   <p align="center">
-    Feature-complete OpenAI client for <strong>Rust</strong>, <strong>Node.js</strong>, and <strong>Python</strong>.<br>Streaming, WebSockets, structured outputs, WASM. Built for agentic workflows.
+    OpenAI client for <strong>Rust</strong>, <strong>Node.js</strong>, and <strong>Python</strong>.<br>Streaming, WebSockets, structured outputs, WASM. Built for agentic workflows.
   </p>
   <p align="center">
     <a href="https://crates.io/crates/openai-oxide"><img src="https://img.shields.io/crates/v/openai-oxide.svg" alt="crates.io"></a>
@@ -17,6 +17,8 @@
 </p>
 
 `openai-oxide` implements the full [Responses API](https://platform.openai.com/docs/api-reference/responses), [Chat Completions](https://platform.openai.com/docs/api-reference/chat), and 20+ other endpoints with **persistent WebSockets**, **hedged requests**, **early-parsing for function calls**, and **type-safe Structured Outputs**. Types are provided by the standalone [`openai-types`](https://crates.io/crates/openai-types) crate (1100+ types, auto-synced from the Python SDK).
+
+Not covered: Evals, Graders, Skills, legacy Completions and the organization Admin API have no client methods yet (`openai-types` has types for the first four).
 
 ## Why openai-oxide?
 
@@ -432,7 +434,7 @@ At the moment, the Node bindings expose Chat Completions, Responses, streaming h
 | **Threads** (beta) | `client.beta().threads()` CRUD + messages `list_page()` / `list_auto()` |
 | **Runs** (beta) | `client.beta().runs(thread_id)` CRUD + steps + `submit_tool_outputs` |
 | **Vector Stores** (beta) | `client.beta().vector_stores()` CRUD + `search()` + `list_page()` / `list_auto()` |
-| **Realtime** (beta) | `client.beta().realtime().sessions().create()` |
+| **Realtime** | `client.realtime().client_secrets().create()` (OpenAI retired the beta `sessions` endpoints behind `client.beta().realtime()` on 2026-05-21) |
 
 ---
 
@@ -443,7 +445,7 @@ Every endpoint is gated behind a Cargo feature. If you are building for **WebAss
 ```toml
 [dependencies]
 # Example: Compile ONLY the Responses API (removes Audio, Images, Assistants, etc.)
-openai-oxide = { version = "0.11", default-features = false, features = ["responses"] }
+openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
 ```
 
 ### Available API Features:
@@ -458,14 +460,14 @@ openai-oxide = { version = "0.11", default-features = false, features = ["respon
 - `moderations` — Moderation API
 - `batches` — Batch API
 - `uploads` — Upload API
-- `beta` — Assistants, Threads, Vector Stores, Realtime API
+- `beta` — Assistants, Threads, Runs, Vector Stores (and the retired Realtime beta; `client.realtime()` needs no feature)
 
 ### Ecosystem Features:
 - `structured` — Enables `parse::<T>()` with auto-generated JSON schema via `schemars`
 - `webhooks` — Enables webhook signature verification (HMAC-SHA256)
 - `macros` — Enables `#[openai_tool]` proc macro for tool schema generation
-- `websocket` — Enables Realtime API over WebSockets (Native: `tokio-tungstenite`)
-- `websocket-wasm` — Enables Realtime API over WebSockets (WASM: `gloo-net` / `web-sys`)
+- `websocket` — Enables the Responses API over WebSockets (Native: `tokio-tungstenite`)
+- `websocket-wasm` — Pulls in `gloo-net` / `web-sys` only; the crate has no WebSocket mode on WASM yet, so open the socket yourself
 - `simd` — Enables `simd-json` for hardware-accelerated JSON deserialization (AVX2/NEON, stable Rust)
 
 Check out our **[Cloudflare Worker Examples](https://github.com/fortunto2/openai-oxide/tree/main/examples/cloudflare-worker-dioxus)** showcasing a Full-Stack Rust app with a Dioxus frontend and a Cloudflare Worker Durable Object backend holding a WebSocket connection to OpenAI.
@@ -491,7 +493,8 @@ OpenAI's official guides apply directly. Here's how each maps to `openai-oxide`:
 | [Conversations](https://platform.openai.com/docs/guides/conversational-agents) | `client.conversations()` CRUD + items | via raw | via raw |
 | [Video Generation (Sora)](https://developers.openai.com/api/docs/guides/video-generation) | `client.videos()` create/edit/extend/remix | via raw | via raw |
 | [Webhooks](https://platform.openai.com/docs/guides/webhooks) | `Webhooks::new(secret).verify()` | — | — |
-| [Realtime API](https://platform.openai.com/docs/guides/realtime) | `client.ws_session()` | `client.wsSession()` | — |
+| [Realtime API](https://platform.openai.com/docs/guides/realtime) | `client.realtime().client_secrets().create()` | — | — |
+| [WebSocket mode](https://platform.openai.com/docs/guides/websocket-mode) (Responses API) | `client.ws_session()` | `client.wsSession()` | — |
 | [Assistants](https://platform.openai.com/docs/assistants) | `client.beta().assistants()` | via raw | via raw |
 
 > **Tip:** Parameter names match the official Python SDK exactly. If OpenAI docs show `model="gpt-5.4"`, use `.model("gpt-5.4")` in Rust or `{model: "gpt-5.4"}` in Node.js.
@@ -655,7 +658,7 @@ make sync       # downloads latest spec, diffs against local schema, runs covera
 2. Displays a precise `git diff` of newly added endpoints, struct fields, and enums.
 3. Runs the `openapi_coverage` test suite to statically verify our Rust types against the spec.
 
-Coverage is enforced on every commit via pre-commit hooks (currently **96%** — missing `stream` and `partial_images` on Images). Types are auto-synced from the Python SDK via `py2rust.py`, so new OpenAI fields land with a single `make sync-types` run.
+Coverage is enforced on every commit via pre-commit hooks (**100%**, 50/50, as of v0.16.0). Types are auto-synced from the Python SDK via `py2rust.py`, so new OpenAI fields land with a single `make sync-types` run.
 
 
 ## Used In

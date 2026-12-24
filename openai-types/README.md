@@ -8,7 +8,7 @@ Standalone Rust types for the OpenAI API. Zero runtime dependencies beyond `serd
 
 ```toml
 [dependencies]
-openai-types = "0.1"
+openai-types = "0.2"
 ```
 
 ```rust
@@ -25,7 +25,7 @@ Each API domain is behind an optional feature flag. All enabled by default.
 
 ```toml
 # Only what you need
-openai-types = { version = "0.1", default-features = false, features = ["chat", "responses"] }
+openai-types = { version = "0.2", default-features = false, features = ["chat", "responses"] }
 ```
 
 | Feature | Types | Description |

@@ -10,7 +10,7 @@ metadata:
 
 # openai-oxide
 
-Idiomatic Rust OpenAI client. 1:1 parity with the official Python SDK. Also ships native Node.js (napi-rs) and Python (PyO3) packages.
+Idiomatic Rust OpenAI client. Follows the names and types of the official Python SDK; Evals, Graders, Skills, legacy Completions and the organization Admin API have no client methods yet. Also ships native Node.js (napi-rs) and Python (PyO3) packages.
 
 **Crate name:** `openai-oxide` on crates.io, but import as `openai_oxide` (underscore).
 
@@ -54,7 +54,7 @@ For streaming, function calling, images, audio, embeddings, pagination, WebSocke
    client.chat().completions().create(request).await?;
    ```
 
-6. **Feature flags gate APIs.** Each resource (`chat`, `responses`, `images`, `audio`, etc.) is a separate Cargo feature. All enabled by default. For minimal builds: `default-features = false, features = ["responses"]`. WASM needs `websocket-wasm` not `websocket`.
+6. **Feature flags gate APIs.** Each resource (`chat`, `responses`, `images`, `audio`, etc.) is a separate Cargo feature. All enabled by default. For minimal builds: `default-features = false, features = ["responses"]`. There is no WebSocket mode on WASM: `websocket` is native only, `websocket-wasm` just pulls in `gloo-net` / `web-sys`.
 
 7. **All response fields are `Option<T>`.** The API may omit any field. Always use `.as_deref().unwrap_or_default()` or pattern match on `Option`. Never `.unwrap()` response fields in production.
 

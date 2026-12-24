@@ -2,7 +2,7 @@
 
 Persistent WebSocket connections eliminate per-request TLS handshakes and HTTP overhead, achieving 37% faster round-trip times for agent loops and multi-turn conversations.
 
-See the official [Realtime API guide](https://platform.openai.com/docs/guides/realtime) for session configuration.
+See OpenAI's [WebSocket mode guide](https://platform.openai.com/docs/guides/websocket-mode). This is the Responses API socket, not the Realtime API.
 
 ## Rust
 

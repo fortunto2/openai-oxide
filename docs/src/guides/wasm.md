@@ -6,7 +6,7 @@ openai-oxide compiles to WebAssembly for use in Cloudflare Workers, Deno Deploy,
 
 ```toml
 [dependencies]
-openai-oxide = { version = "0.9", default-features = false, features = ["responses", "websocket-wasm"] }
+openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
 ```
 
 Disable default features to exclude tokio and native TLS, which are not available in WASM.
@@ -33,5 +33,5 @@ async fn main(req: Request, env: Env, _ctx: Context) -> Result<Response> {
 ## Limitations
 
 - No filesystem access (audio file uploads require bytes, not paths)
-- WebSocket mode uses `websocket-wasm` feature instead of `websocket`
+- No WebSocket mode: `ws_session()` needs the native `websocket` feature, and `websocket-wasm` only pulls in `gloo-net` / `web-sys`
 - SIMD feature is not available in WASM targets

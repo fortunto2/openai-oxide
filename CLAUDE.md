@@ -1,6 +1,6 @@
 # CLAUDE.md — openai-oxide
 
-Idiomatic Rust client for the OpenAI API. Published on [crates.io](https://crates.io/crates/openai-oxide). 1:1 parity with [openai-python](https://github.com/openai/openai-python).
+Idiomatic Rust client for the OpenAI API. Published on [crates.io](https://crates.io/crates/openai-oxide). Follows the names and types of [openai-python](https://github.com/openai/openai-python).
 
 ## Crate Name
 
@@ -93,9 +93,10 @@ scripts/
 | Threads (beta) | `client.beta().threads()` CRUD + messages `list_page()` / `list_auto()` | Done |
 | Runs (beta) | `client.beta().runs(thread_id)` CRUD + steps + `submit_tool_outputs` | Done |
 | Vector Stores (beta) | `client.beta().vector_stores()` CRUD + `search()` + `list_page()` / `list_auto()` | Done |
-| Realtime (beta) | `client.beta().realtime().sessions().create()` | Done |
+| Realtime | `client.realtime().client_secrets().create()` | Done |
+| Realtime (beta) | `client.beta().realtime()` sessions / transcription sessions | Retired by OpenAI 2026-05-21, returns 400 |
 
-**Current version:** v0.16.0 on crates.io (openai-types v0.2.0)
+**Current version:** `version` in `Cargo.toml` and `openai-types/Cargo.toml`; `make doc-versions` checks that the install lines in the docs match
 
 **Feature flags:** Each resource is gated behind an optional Cargo feature (`chat`, `responses`, `embeddings`, `images`, `audio`, `files`, `fine-tuning`, `models`, `moderations`, `batches`, `uploads`, `beta`). Additional optional features: `structured` (schemars), `webhooks` (hmac+sha2), `websocket`, `simd`. All resource features enabled by default. `cargo check --no-default-features` compiles with zero resources (just client + types).
 
@@ -105,7 +106,7 @@ scripts/
 
 **Drop-in Replacement:** Python `from openai_oxide.compat import AsyncOpenAI` and Node `require('openai-oxide/compat')` match official SDK syntax — change one import line.
 
-Remaining (experimental/newer): Evals, Skills, Containers, legacy Completions.
+Remaining: Evals, Graders, Skills, legacy Completions and the organization Admin API have no client methods yet.
 
 ## Documentation
 

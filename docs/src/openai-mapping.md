@@ -1,6 +1,6 @@
 # OpenAI Docs → openai-oxide
 
-openai-oxide has 1:1 parity with the official Python SDK. Use [OpenAI's documentation](https://platform.openai.com/docs) as your primary reference — the same concepts, parameter names, and patterns apply.
+openai-oxide follows the names and types of the official Python SDK. Evals, Graders, Skills, legacy Completions and the organization Admin API have no client methods yet. Use [OpenAI's documentation](https://platform.openai.com/docs) as your primary reference — the same concepts, parameter names, and patterns apply.
 
 ## Endpoint Mapping
 
@@ -16,7 +16,8 @@ openai-oxide has 1:1 parity with the official Python SDK. Use [OpenAI's document
 | [Text-to-Speech](https://platform.openai.com/docs/guides/text-to-speech) | `client.audio().speech().create()` | via `createResponse()` raw | via `create_raw()` |
 | [Speech-to-Text](https://platform.openai.com/docs/guides/speech-to-text) | `client.audio().transcriptions().create()` | via `createResponse()` raw | via `create_raw()` |
 | [Fine-tuning](https://platform.openai.com/docs/guides/fine-tuning) | `client.fine_tuning().jobs().create()` | via `createResponse()` raw | via `create_raw()` |
-| [Realtime API](https://platform.openai.com/docs/guides/realtime) | `client.ws_session()` | `client.wsSession()` | — |
+| [Realtime API](https://platform.openai.com/docs/guides/realtime) | `client.realtime().client_secrets().create()` | — | — |
+| [WebSocket mode](https://platform.openai.com/docs/guides/websocket-mode) (Responses API) | `client.ws_session()` | `client.wsSession()` | — |
 | [Assistants](https://platform.openai.com/docs/assistants) | `client.beta().assistants()` | via `createResponse()` raw | via `create_raw()` |
 
 > Node.js and Python have typed helpers for the top 5 endpoints. All other endpoints work via raw JSON methods.

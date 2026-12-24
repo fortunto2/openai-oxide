@@ -45,6 +45,9 @@ impl<'a> Sessions<'a> {
     /// Create a new realtime session with an ephemeral token.
     ///
     /// `POST /realtime/sessions`
+    ///
+    /// Retired by OpenAI on 2026-05-21: the server returns an error. Use
+    /// `client.realtime().client_secrets().create()` instead.
     pub async fn create(
         &self,
         request: SessionCreateRequest,
@@ -71,6 +74,9 @@ impl<'a> TranscriptionSessions<'a> {
     /// `POST /realtime/transcription_sessions`
     ///
     /// Returns an ephemeral token for client-side Realtime STT (gpt-4o-transcribe).
+    ///
+    /// Retired by OpenAI on 2026-05-21: the server returns an error. Use
+    /// `client.realtime().client_secrets().create()` instead.
     pub async fn create(
         &self,
         request: TranscriptionSessionCreateRequest,

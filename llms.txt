@@ -1,8 +1,8 @@
 # openai-oxide
 
-> High-performance OpenAI client for Rust, Node.js, and Python. 1:1 parity with the official Python SDK. Persistent WebSockets, zero-copy SSE streaming, WASM support, hedged requests, SIMD JSON parsing.
+> High-performance OpenAI client for Rust, Node.js, and Python. Follows the names and types of the official Python SDK. Persistent WebSockets, zero-copy SSE streaming, WASM support, hedged requests, SIMD JSON parsing.
 
-openai-oxide is a production-grade OpenAI API client written in Rust with native bindings for Node.js (napi-rs) and Python (PyO3). It covers the full OpenAI API surface: Chat Completions, Responses API, Embeddings, Models, Images, Audio, Files, Fine-tuning, Moderations, Batches, Uploads, Assistants (beta), Threads (beta), Runs (beta), Vector Stores (beta), and Realtime (beta).
+openai-oxide is a production-grade OpenAI API client written in Rust with native bindings for Node.js (napi-rs) and Python (PyO3). It covers Chat Completions, Responses API, Embeddings, Models, Images, Audio, Files, Fine-tuning, Moderations, Batches, Uploads, Assistants (beta), Threads (beta), Runs (beta), Vector Stores (beta), Conversations, Containers, Videos, and Realtime client secrets. Evals, Graders, Skills, legacy Completions and the organization Admin API have no client methods yet.
 
 The library is designed for agentic workflows where latency compounds across dozens of sequential tool calls. Key performance primitives include persistent WebSocket connections (37% faster agent loops), stream-based function call early parsing (execute tools ~400ms before response completes), hedged requests for tail latency reduction (50-96% P99 improvement), and optional SIMD JSON parsing via AVX2/NEON.
 
@@ -349,19 +349,19 @@ Each API endpoint is gated behind an optional Cargo feature. All enabled by defa
 
 ```toml
 # Full (default) — all APIs
-openai-oxide = "0.9"
+openai-oxide = "0.17"
 
 # Minimal — only Responses API
-openai-oxide = { version = "0.9", default-features = false, features = ["responses"] }
+openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
 
 # With WebSocket support
-openai-oxide = { version = "0.9", features = ["websocket"] }
+openai-oxide = { version = "0.17", features = ["websocket"] }
 
 # With SIMD JSON parsing
-openai-oxide = { version = "0.9", features = ["simd"] }
+openai-oxide = { version = "0.17", features = ["simd"] }
 
 # For WASM targets
-openai-oxide = { version = "0.9", default-features = false, features = ["responses", "websocket-wasm"] }
+openai-oxide = { version = "0.17", default-features = false, features = ["responses", "websocket-wasm"] }
 ```
 
 Available features: `chat`, `responses`, `embeddings`, `images`, `audio`, `files`, `fine-tuning`, `models`, `moderations`, `batches`, `uploads`, `beta`, `websocket`, `websocket-wasm`, `simd`, `macros`.
@@ -387,8 +387,8 @@ Resources are accessed via zero-cost borrows from the client:
 - `client.beta().threads()` — Threads (beta)
 - `client.beta().runs(thread_id)` — Runs (beta)
 - `client.beta().vector_stores()` — Vector Stores (beta)
-- `client.beta().realtime()` — Realtime API (beta)
-- `client.ws_session()` — WebSocket persistent connection
+- `client.realtime().client_secrets()` — Realtime API ephemeral tokens (the beta `client.beta().realtime()` endpoints were retired by OpenAI on 2026-05-21)
+- `client.ws_session()` — WebSocket persistent connection to the Responses API
 
 ### Key Types (Rust)
 

@@ -10,7 +10,7 @@ Or manually:
 
 ```toml
 [dependencies]
-openai-oxide = "0.9"
+openai-oxide = "0.17"
 tokio = { version = "1", features = ["full"] }
 ```
 
@@ -20,7 +20,7 @@ Every API endpoint is behind a feature flag. All enabled by default.
 
 ```toml
 # Minimal: only Responses API
-openai-oxide = { version = "0.9", default-features = false, features = ["responses"] }
+openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
 ```
 
 Available features: `chat`, `responses`, `embeddings`, `images`, `audio`, `files`, `fine-tuning`, `models`, `moderations`, `batches`, `uploads`, `beta`

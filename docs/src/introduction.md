@@ -1,8 +1,8 @@
 # openai-oxide
 
-Feature-complete OpenAI client for **Rust**, **Node.js**, and **Python**.
+OpenAI client for **Rust**, **Node.js**, and **Python**.
 
-openai-oxide implements the full [Responses API](https://platform.openai.com/docs/api-reference/responses), [Chat Completions](https://platform.openai.com/docs/api-reference/chat), and 20+ other endpoints with persistent WebSockets, hedged requests, streaming with early-parse, and type-safe Structured Outputs.
+openai-oxide implements the full [Responses API](https://platform.openai.com/docs/api-reference/responses), [Chat Completions](https://platform.openai.com/docs/api-reference/chat), and 20+ other endpoints with persistent WebSockets, hedged requests, streaming with early-parse, and type-safe Structured Outputs. Evals, Graders, Skills, legacy Completions and the organization Admin API have no client methods yet.
 
 ## Why openai-oxide?
 

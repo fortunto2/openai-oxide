@@ -21,7 +21,7 @@ All resources are zero-cost borrows from the client:
 | Threads | `client.beta().threads()` |
 | Runs | `client.beta().runs(thread_id)` |
 | Vector Stores | `client.beta().vector_stores()` |
-| Realtime | `client.beta().realtime()` |
+| Realtime | `client.realtime().client_secrets()` |
 
 ## Chat Completions
 
@@ -260,19 +260,19 @@ match client.chat().completions().create(request).await {
 
 ```toml
 # Full (default) — all APIs
-openai-oxide = "0.9"
+openai-oxide = "0.17"
 
 # Minimal — only what you need
-openai-oxide = { version = "0.9", default-features = false, features = ["responses"] }
+openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
 
 # WebSocket support
-openai-oxide = { version = "0.9", features = ["websocket"] }
+openai-oxide = { version = "0.17", features = ["websocket"] }
 
 # SIMD JSON parsing
-openai-oxide = { version = "0.9", features = ["simd"] }
+openai-oxide = { version = "0.17", features = ["simd"] }
 
 # WASM target
-openai-oxide = { version = "0.9", default-features = false, features = ["responses", "websocket-wasm"] }
+openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
 ```
 
 Available: `chat`, `responses`, `embeddings`, `images`, `audio`, `files`, `fine-tuning`, `models`, `moderations`, `batches`, `uploads`, `beta`, `websocket`, `websocket-wasm`, `simd`, `structured`, `webhooks`, `macros`.

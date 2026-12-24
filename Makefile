@@ -1,4 +1,4 @@
-.PHONY: test clippy fmt check live doc clean
+.PHONY: test clippy fmt doc-versions check live doc clean
 
 test:
 	cargo test
@@ -12,7 +12,10 @@ fmt:
 wasm:
 	cargo check --target wasm32-unknown-unknown --no-default-features --features "chat,responses" --quiet
 
-check: fmt clippy test wasm
+doc-versions:
+	python3 scripts/check_doc_versions.py
+
+check: doc-versions fmt clippy test wasm
 
 live:
 	cargo test --features "live-tests"
@@ -51,7 +54,8 @@ help:
 	@echo "test    — run all tests"
 	@echo "clippy  — lint (warnings = errors)"
 	@echo "fmt     — check formatting"
-	@echo "check   — fmt + clippy + test"
+	@echo "doc-versions — install lines in the docs match the crate versions"
+	@echo "check   — doc-versions + fmt + clippy + test + wasm"
 	@echo "live    — tests with real API (needs OPENAI_API_KEY)"
 	@echo "doc     — generate and open docs"
 	@echo "sync    — check OpenAPI spec drift vs upstream"

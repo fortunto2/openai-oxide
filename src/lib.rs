@@ -1,6 +1,6 @@
 //! # openai-oxide
 //!
-//! Idiomatic Rust client for the OpenAI API — 1:1 parity with the official Python SDK.
+//! Idiomatic Rust client for the OpenAI API that follows the names and types of the official Python SDK.
 //!
 //! ## Quick Start
 //!
