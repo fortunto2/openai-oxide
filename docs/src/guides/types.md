@@ -29,7 +29,7 @@ use openai_oxide::types::audio::*;
 Or use `openai-types` directly (no HTTP client dependency):
 
 ```rust
-// Cargo.toml: openai-types = { version = "0.2", features = ["chat", "responses"] }
+// Cargo.toml: openai-types = { version = "0.3", features = ["chat", "responses"] }
 use openai_types::chat::ChatCompletionRequest;
 use openai_types::responses::ResponseCreateRequest;
 use openai_types::shared::{Role, Usage, FinishReason};

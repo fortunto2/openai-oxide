@@ -6,7 +6,7 @@ openai-oxide compiles to WebAssembly for use in Cloudflare Workers, Deno Deploy,
 
 ```toml
 [dependencies]
-openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
+openai-oxide = { version = "0.18", default-features = false, features = ["responses"] }
 ```
 
 Disable default features to exclude tokio and native TLS, which are not available in WASM.

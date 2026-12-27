@@ -445,7 +445,7 @@ Every endpoint is gated behind a Cargo feature. If you are building for **WebAss
 ```toml
 [dependencies]
 # Example: Compile ONLY the Responses API (removes Audio, Images, Assistants, etc.)
-openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
+openai-oxide = { version = "0.18", default-features = false, features = ["responses"] }
 ```
 
 ### Available API Features:

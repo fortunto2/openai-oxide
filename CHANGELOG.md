@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.18.0]
+
+### Added
+- `circuit-breaker` feature: `OpenAI::with_circuit_breaker()` puts a breaker from `llm-resilience` around every request (native only).
+- `reasoning` and `reasoning_content` on `ChoiceDelta` and `ChatCompletionMessage`, for servers that return the model's reasoning beside the answer.
+
+### Changed
+- **Breaking:** the two new public fields above have to be named where these structs are built by hand. `openai-types` is 0.3.0 for the same reason.
+- `Retry-After` is honoured on WASM too.
+- The Python and Node packages carry the crate's version number.
+
+---
+
 ## [0.17.0]
 
 ### Added

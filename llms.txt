@@ -349,19 +349,19 @@ Each API endpoint is gated behind an optional Cargo feature. All enabled by defa
 
 ```toml
 # Full (default) — all APIs
-openai-oxide = "0.17"
+openai-oxide = "0.18"
 
 # Minimal — only Responses API
-openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
+openai-oxide = { version = "0.18", default-features = false, features = ["responses"] }
 
 # With WebSocket support
-openai-oxide = { version = "0.17", features = ["websocket"] }
+openai-oxide = { version = "0.18", features = ["websocket"] }
 
 # With SIMD JSON parsing
-openai-oxide = { version = "0.17", features = ["simd"] }
+openai-oxide = { version = "0.18", features = ["simd"] }
 
 # For WASM targets
-openai-oxide = { version = "0.17", default-features = false, features = ["responses", "websocket-wasm"] }
+openai-oxide = { version = "0.18", default-features = false, features = ["responses", "websocket-wasm"] }
 ```
 
 Available features: `chat`, `responses`, `embeddings`, `images`, `audio`, `files`, `fine-tuning`, `models`, `moderations`, `batches`, `uploads`, `beta`, `websocket`, `websocket-wasm`, `simd`, `macros`.

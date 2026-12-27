@@ -260,19 +260,19 @@ match client.chat().completions().create(request).await {
 
 ```toml
 # Full (default) — all APIs
-openai-oxide = "0.17"
+openai-oxide = "0.18"
 
 # Minimal — only what you need
-openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
+openai-oxide = { version = "0.18", default-features = false, features = ["responses"] }
 
 # WebSocket support
-openai-oxide = { version = "0.17", features = ["websocket"] }
+openai-oxide = { version = "0.18", features = ["websocket"] }
 
 # SIMD JSON parsing
-openai-oxide = { version = "0.17", features = ["simd"] }
+openai-oxide = { version = "0.18", features = ["simd"] }
 
 # WASM target
-openai-oxide = { version = "0.17", default-features = false, features = ["responses"] }
+openai-oxide = { version = "0.18", default-features = false, features = ["responses"] }
 ```
 
 Available: `chat`, `responses`, `embeddings`, `images`, `audio`, `files`, `fine-tuning`, `models`, `moderations`, `batches`, `uploads`, `beta`, `websocket`, `websocket-wasm`, `simd`, `structured`, `webhooks`, `macros`.
